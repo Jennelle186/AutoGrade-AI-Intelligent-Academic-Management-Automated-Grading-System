@@ -156,6 +156,19 @@ export interface CalculatedStudentGradebookSummary {
   overall_percentage: number | null;
 }
 
+export function buildTaskIdentityKey(input: {
+  term?: string;
+  class_type?: string;
+  category_name?: string;
+  task_name?: string;
+}): string {
+  const term = (input.term || '').toLowerCase().trim();
+  const classType = (input.class_type || '').toLowerCase().trim();
+  const category = (input.category_name || '').toLowerCase().trim();
+  const task = (input.task_name || '').toLowerCase().trim();
+  return `${term}|${classType}|${category}|${task}`;
+}
+
 /**
  * Unified calculation helper for calculating student component scores, group averages,
  * term totals, and overall percentage across Gradebook Sheet, Student Reports, and Summary Cards.

@@ -34,6 +34,7 @@ Teachers spend hours grading PDFs, Word files, and code submissions one by one, 
 | Layer | Technologies |
 |---|---|
 | **Frontend** | React 19, TypeScript, Vite 6, Tailwind CSS v4, Motion, Lucide |
+| **Backend** | Node.js + Express REST API (`server.ts`), served together with Vite |
 | **AI** | Google GenAI SDK (Gemini 2.5 Flash), Vertex AI SDK |
 | **Data** | Firebase Firestore |
 | **File parsing** | pdf-parse, mammoth (DOCX), JSZip, SheetJS (xlsx) |
