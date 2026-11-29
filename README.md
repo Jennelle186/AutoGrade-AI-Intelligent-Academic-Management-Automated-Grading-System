@@ -1,167 +1,85 @@
-# 🎓 AutoGrade AI — Intelligent Academic Management & Automated Grading System
+# AutoGrade AI: Intelligent Academic Management & Automated Grading
 
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.8-blue.svg?logo=typescript)](https://www.typescriptlang.org/)
-[![React](https://img.shields.io/badge/React-19.0-61DAFB.svg?logo=react)](https://reactjs.org/)
-[![Vite](https://img.shields.io/badge/Vite-6.2-646CFF.svg?logo=vite)](https://vitejs.dev/)
-[![Express](https://img.shields.io/badge/Express-4.21-000000.svg?logo=express)](https://expressjs.com/)
-[![TailwindCSS](https://img.shields.io/badge/TailwindCSS-v4-38B2AC.svg?logo=tailwind-css)](https://tailwindcss.com/)
-[![Firebase Firestore](https://img.shields.io/badge/Firebase-Firestore-FFCA28.svg?logo=firebase)](https://firebase.google.com/)
-[![Gemini / Vertex AI](https://img.shields.io/badge/Gemini_API-2.5_Flash-8E75B2.svg?logo=google)](https://ai.google.dev/)
+> An AI-assisted grading platform that helps teachers grade large batches of student submissions against a rubric, review the results, and keep a weighted gradebook.
 
-> Afull-stack Academic Management & Automated Grading platform engineered for higher education and secondary institutions. Combines **multimodal AI document intelligence (Gemini 2.5 Flash / Vertex AI)**, an **interactive multi-language code execution sandbox**, **human-in-the-loop review workbenches**, **dynamic rubric creation**, and **weighted institutional gradebook synchronization** across Firebase Firestore and Google Drive.
-
----
-
-## 📌 Project Overview & Value Proposition
-
-Grading hundreds of varied student submissions (PDFs, Word documents, source code in multiple languages, compressed ZIPs, or spreadsheets) while maintaining institutional rubric standards and providing timely, constructive feedback is one of the biggest bottlenecks for educators.
-
-**AutoGrade AI** solves this by automating:
-1. **Automated Multi-Modal Document & Code Ingestion**: Extracts text, structure, source code, and metadata across PDF, DOCX, ZIP, CSV, XLSX, and raw programming source files.
-2. **Metadata Intelligence & Entity Resolution**: Accurately extracts Student IDs, names, detects team submissions (recursively mapping group members to official rosters), and flags unmatched students.
-3. **Multi-Criterion Rubric Evaluation**: Leverages Gemini 2.5 Flash / Vertex AI with strict JSON schema enforcement to grade criterion-by-criterion with transparent scoring breakdowns and qualitative feedback.
-4. **Interactive Code & Document Reviewer Sandbox**: Split-screen human-in-the-loop review workstation with live in-browser code execution for JavaScript, Python, C++, Java, Rust, and HTML/CSS with emulated console I/O.
-5. **Weighted Institutional Grade Calculation**: Flexible grading system supporting CHED/DepEd/University 1.00–5.00 numerical rating scales, transmutation tables, attendance/marks adjustments (e.g. Absent, Cheating, Excused), and weighted lecture/laboratory midterm/final formulas.
-6. **Cloud & Cloud Storage Synchronization**: Persistent two-way sync with Firebase Firestore and automated batch retrieval from shared Google Drive folders.
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?logo=typescript)
+![Vite](https://img.shields.io/badge/Vite-6-646CFF?logo=vite)
+![Tailwind](https://img.shields.io/badge/Tailwind-v4-38B2AC?logo=tailwindcss)
+![Gemini](https://img.shields.io/badge/Gemini-2.5%20Flash-8E75B2?logo=google)
+![Firebase](https://img.shields.io/badge/Firestore-FFCA28?logo=firebase&logoColor=black)
 
 ---
 
-## 🏗️ System Architecture
+## Why I Built It
 
-```text
-┌────────────────────────────────────────────────────────────────────────┐
-│                          CLIENT (React 19 + Vite + Tailwind v4)        │
-│                                                                        │
-│  ┌───────────────────────┐  ┌──────────────────────┐  ┌──────────────┐ │
-│  │ Batch Grading Studio  │  │ Interactive Reviewer  │  │  Gradebook   │ │
-│  │  - File/ZIP Dropzone  │  │  - Code Sandbox (IDE) │  │  - Matrix    │ │
-│  │  - Drive Batch Ingest │  │  - Criterion Override │  │  - Analytics │ │
-│  │  - Excel/CSV Parser   │  │  - Quick Presets      │  │  - Transmute │ │
-│  └──────────┬────────────┘  └──────────┬───────────┘  └──────┬───────┘ │
-└─────────────┼──────────────────────────┼─────────────────────┼─────────┘
-              │                          │                     │
-              ▼                          ▼                     ▼
-┌────────────────────────────────────────────────────────────────────────┐
-│                        FULL-STACK SERVER (Express + Node.js)           │
-│                                                                        │
-│  ┌──────────────────────────────────────────────────────────────────┐  │
-│  │ RESTful API Layer (/api/*)                                       │  │
-│  │  • /api/grade-batch           • /api/grade-single-submission     │  │
-│  │  • /api/generate-rubric       • /api/sync-gdrive-batch           │  │
-│  │  • /api/transcribe-handwriting • /api/generate-progress-report   │  │
-│  └──────────────────┬───────────────────────────────────────────────┘  │
-│                     │                                                  │
-│         ┌───────────┴──────────┐            ┌────────────────────────┐ │
-│         ▼                      ▼            ▼                        ▼ │
-│  ┌──────────────┐      ┌─────────────┐ ┌─────────────┐ ┌─────────────┐ │
-│  │ Gemini 2.5   │      │ Vertex AI   │ │ Google Auth │ │ Document    │ │
-│  │ Flash (GenAI)│      │ Enterprise  │ │ Drive v3 API│ │ Ingestion   │ │
-│  └──────────────┘      └─────────────┘ └─────────────┘ └─────────────┘ │
-└────────────────────────────────┼───────────────────────────────────────┘
-                                 │
-                                 ▼
-┌────────────────────────────────────────────────────────────────────────┐
-│                    DATABASE & STORAGE (Firebase Firestore)             │
-│                                                                        │
-│  • sections        • students (rosters)      • grades_sync             │
-│  • rubrics         • weight_configs          • historical_logs         │
-└────────────────────────────────────────────────────────────────────────┘
-```
+Teachers spend hours grading PDFs, Word files, and code submissions one by one, then copying scores into spreadsheets. I wanted to see how far **multimodal AI (Gemini 2.5 Flash)** could take that workload while **keeping the teacher in control** of the final grade.
 
----
+## Key Features
 
-## ⚡ Key Modules & Capabilities
+- **Batch AI grading:** upload many submissions (PDF, DOCX, ZIP, source code, CSV/XLSX) and grade each one against a rubric, with a score and written feedback for every criterion
+- **Student and group detection:** pulls student names and IDs from submissions, matches them to the class roster, and copies a group's grade to every member
+- **Human-in-the-loop reviewer:** side-by-side view of the submission and the AI's scores, with sliders to override criteria and one-click presets (Absent, No Submission, Late −10, Excused, Academic Integrity)
+- **AI rubric builder:** generates weighted rubrics with performance levels from an assignment prompt or learning outcomes
+- **Weighted gradebook:** configurable components (quizzes, labs, projects, exams) with CHED/DepEd-style 1.00–5.00 transmutation
+- **Progress reports:** student summaries exportable to Excel and JSON
+- **Safe batch syncing:** grades are written in throttled micro-batches with de-duplication, in-flight locks, and retry with backoff, so no grade is saved twice
 
-### 1. Multi-Modal Batch AI Grading Pipeline
-- **File Format Support**: Native text and binary parsing for `.pdf`, `.docx`, `.zip`, `.js`, `.ts`, `.py`, `.cpp`, `.java`, `.rs`, `.html`, `.css`, `.csv`, `.xlsx`, and `.txt`.
-- **Entity & Group Detection**: Identifies whether a submission is *INDIVIDUAL* or *GROUP*, extracts all student names/IDs, and mirrors group grades automatically across all co-authors in the section roster upon confirmation.
-- **Academic Integrity & Anomaly Flagging**: Highlights zero scores, unverified roster matches, suspected plagiarism/code similarities, late penalties, and formatting errors.
-
-### 2. Interactive Reviewer Workbench & Multi-Language Code Sandbox
-- **Side-by-Side Review**: View student files and formatted code alongside AI scoring breakdowns and qualitative rationales.
-- **Live Code Execution**: Run student submissions in browser sandboxes (JavaScript, Python, C++, Java, Rust, HTML/CSS) with real-time stdout/stderr capture.
-- **One-Click Quick Presets**: Rapidly record institutional marks such as:
-  - `Absent (0)` — 0 points + Absent note
-  - `No Sub (0)` — 0 points + Missing submission note
-  - `Cheated (0)` — 0 points + Academic Integrity violation flag
-  - `Excused (EX)` — Excused status with medical/university slip note
-  - `Late (-10)` — Automatic score deduction with late penalty note
-- **Manual Grade Overrides**: Point-and-click criterion slider adjustments with instantaneous recalculation.
-
-### 3. Class Gradebook & Institutional Weight Computation
-- **Hierarchical Grade Components**: Configurable weighted structures (Quizzes, Laboratory Exercises, Assignments, Projects, Midterm & Final Exams).
-- **Official Transmutation Tables**: Accurate CHED/DepEd grading scales (1.00–5.00 numerical grades, percentage ratings, and Pass/Fail/INC/UW status).
-- **Roster Alignment**: Match scores against official student lists via Student ID or fuzzy name resolution (handling "Surname, Firstname" vs "Firstname Surname").
-
-### 4. Dynamic AI Rubric Architect
-- **Learning Outcome Mapping**: Generates structured, weighted grading rubrics from course syllabus objectives or assignment prompts.
-- **Criteria Tiers**: Defines explicit performance levels (Exemplary, Proficient, Developing, Beginning) with quantitative point ranges and actionable evaluation rubrics.
-
-### 5. Student Progress & Diagnostic Report Generator
-- **Personalized Feedback Synthesis**: Aggregates assignment performance, attendance marks, and category trends into constructive student progress reports.
-- **Export Formats**: One-click export to formatted Excel spreadsheets (`.xlsx`), JSON data, and printable academic summaries.
-
----
-
-## 🛠️ Tech Stack & Engineering Highlights
+## Tech Stack
 
 | Layer | Technologies |
-| :--- | :--- |
-| **Frontend** | React 19, TypeScript 5.8, Vite 6, Tailwind CSS v4, Motion (Framer Motion), Lucide Icons |
-| **Backend** | Express 4.21, Node.js (ESM/CJS bundled with esbuild), Google GenAI SDK (`@google/genai`), Google Cloud Vertex AI (`@google-cloud/vertexai`) |
-| **Database** | Firebase Firestore (Realtime database & document sync), Google Auth Library |
-| **File Processing** | `pdf-parse`, `mammoth` (DOCX), `jszip` (ZIP extraction), `xlsx` (Excel engine) |
-| **Code Sandbox** | Multi-language sandbox engine with browser-safe emulation and terminal output |
-| **Tooling & Build** | `tsx` dev server, `esbuild` production bundler, ESLint, TypeScript Strict Mode |
+|---|---|
+| **Frontend** | React 19, TypeScript, Vite 6, Tailwind CSS v4, Motion, Lucide |
+| **AI** | Google GenAI SDK (Gemini 2.5 Flash), Vertex AI SDK |
+| **Data** | Firebase Firestore |
+| **File parsing** | pdf-parse, mammoth (DOCX), JSZip, SheetJS (xlsx) |
+| **Tooling** | tsx, esbuild, TypeScript strict mode |
+
+## Engineering Highlight: Idempotent Batch Grading
+
+`src/services/batchGradingService.ts` makes sure re-running a batch never creates duplicate grades:
+
+1. **Input de-duplication** by `submission_id`
+2. **Already-graded check** against existing records
+3. **In-flight lock** so two concurrent runs can't process the same submission
+4. **Chunked, throttled execution** instead of an unbounded `Promise.all`, to respect API rate limits
+5. **Retry with backoff**, then a clear result for every item: `SUCCESS`, `SKIPPED_DUPLICATE`, `SKIPPED_ALREADY_GRADED` or `FAILED`
+
+## Getting Started
+
+**Prerequisites:** Node.js 18+, a Google AI Studio API key (or Vertex AI credentials), and a Firebase project.
+
+```bash
+git clone https://github.com/Jennelle186/AutoGrade-AI-Intelligent-Academic-Management-Automated-Grading-System.git
+cd AutoGrade-AI-Intelligent-Academic-Management-Automated-Grading-System
+npm install
+cp .env.example .env    # add GEMINI_API_KEY and Firebase settings
+npm run dev             # http://localhost:3000
+```
+
+## Project Structure
+
+```text
+src/
+  components/   Batch grading, reviewer, rubric manager, gradebook, reports
+  services/     Batch grading service (de-duplication, locking, retries)
+  lib/          Helpers
+  types.ts      Shared TypeScript types
+```
+
+## What I Learned
+
+- Prompting with strict JSON schemas so AI output can be trusted by code
+- Designing AI tools that *assist* rather than replace human judgment
+- Writing idempotent, rate-limit-aware batch processing
+
+## Roadmap
+
+- Google Classroom / LMS grade sync
+- Plagiarism similarity scoring
+- Role-based access for multiple teachers
 
 ---
 
-## 🚀 Getting Started (Local Development)
-
-### 1. Prerequisites
-- **Node.js** v18.0.0 or higher (`node -v`)
-- **npm** v9+ (or `pnpm` / `yarn`)
-- **Google AI Studio API Key** (or Google Cloud Vertex AI credentials)
-
-### 2. Installation
-```bash
-# 1. Clone repository
-git clone https://github.com/<your-username>/autograde-ai.git
-cd autograde-ai
-
-# 2. Install dependencies
-npm install
-
-# 3. Configure environment variables
-cp .env.example .env
-```
-
-### 3. Environment Variables (`.env`)
-```env
-# Google AI Studio API Key (Required for server-side AI features)
-GEMINI_API_KEY="AIzaSyYourGeminiApiKeyHere"
-
-# Optional: Google Cloud Vertex AI Configuration
-GCP_PROJECT="your-gcp-project-id"
-LOCATION="asia-southeast1" # or "us-central1"
-# GOOGLE_APPLICATION_CREDENTIALS="./gcp-key.json"
-
-# Optional: Firebase Firestore Configuration
-FIREBASE_PROJECT_ID="your-firebase-project-id"
-FIRESTORE_DATABASE_ID="(default)"
-```
-
-### 4. Start Development Server
-```bash
-npm run dev
-```
-Open **`http://localhost:3000`** in your browser.
-
-### 5. Production Build
-```bash
-npm run build
-npm run start
-```
-
-## Acknowledgments & Development Note
-This project was built as a hands-on exploration of Google Cloud's ecosystem. I wanted to test out **Google AI Studio** and **Gemini 2.5 Flash** to see how effectively multimodal AI could handle complex document intelligence and automated academic grading workflows.
+Built to explore Google AI Studio and Gemini 2.5 Flash for document intelligence.
+**Author:** Ceed Jennelle Lorenzo · [LinkedIn](https://www.linkedin.com/in/ceed-jennelle-lorenzo-49729a242/)
