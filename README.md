@@ -9,6 +9,8 @@
 ![Gemini](https://img.shields.io/badge/Gemini-2.5%20Flash-8E75B2?logo=google)
 ![Firebase](https://img.shields.io/badge/Firestore-FFCA28?logo=firebase&logoColor=black)
 
+![AutoGrade AI weight setup with a hierarchical grade tree](docs/weight-setup.png)
+
 ---
 
 ## Why I Built It
@@ -24,6 +26,8 @@ Teachers spend hours grading PDFs, Word files, and code submissions one by one, 
 - **Weighted gradebook:** configurable components (quizzes, labs, projects, exams) with CHED/DepEd-style 1.00–5.00 transmutation
 - **Progress reports:** student summaries exportable to Excel and JSON
 - **Safe batch syncing:** grades are written in throttled micro-batches with de-duplication, in-flight locks, and retry with backoff, so no grade is saved twice
+
+![Courses and roster management module](docs/courses-and-roster.png)
 
 ## Tech Stack
 
